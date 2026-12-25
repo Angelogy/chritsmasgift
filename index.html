@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Lai kimmuygech ✨🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <!-- Surprise Intro Curtain -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-card">
+      <div class="intro-badge">🎄 Special Christmas Delivery</div>
+      <h1 class="intro-title">For <span class="js-gf-name">Lai kimmuygech</span></h1>
+      <p class="intro-subtitle">A tiny magical world made with all my love for our first Christmas together &amp; our 9 months ❤️</p>
+
+      <button id="open-gift-btn" class="gift-box-btn" aria-label="Open your Christmas surprise">
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span></span><span></span>
+          </div>
+          <div class="gift-lid-band"></div>
+        </div>
+        <div class="gift-base">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+          <div class="gift-tag">Tap to Open 🎁</div>
+        </div>
+        <div class="gift-glow"></div>
+      </button>
+
+      <p class="intro-hint">✨ Turn on sound inside for a little music-box magic ✨</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-brand">
+      <span class="brand-heart">🎄</span>
+      <span class="brand-text">For <span class="js-gf-name">Lai kimmuygech</span></span>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Christmas website sections">
+      <button class="nav-tab active" data-page="home" role="tab" aria-selected="true">
+        <span class="tab-ico">🎄</span><span class="tab-label">Tree</span>
+      </button>
+      <button class="nav-tab" data-page="notes" role="tab" aria-selected="false">
+        <span class="tab-ico">💌</span><span class="tab-label">Love Notes</span>
+      </button>
+      <button class="nav-tab" data-page="surprise" role="tab" aria-selected="false">
+        <span class="tab-ico">🎁</span><span class="tab-label">Surprises</span>
+      </button>
+      <button class="nav-tab" data-page="flowers" role="tab" aria-selected="false">
+        <span class="tab-ico">🌸</span><span class="tab-label">Hologram Flowers</span>
+      </button>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="music-toggle" class="icon-pill" title="Toggle Christmas music box" aria-label="Toggle Christmas music">
+        <span class="music-ico">🎵</span>
+        <span class="music-state">Music Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-shell">
+    <!-- ==================== PAGE 1: CHRISTMAS TREE & STICKER ==================== -->
+    <section id="page-home" class="page active" aria-labelledby="home-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="cute-pill">
+            <span>✨ Merry Christmas 2026</span>
+            <span class="pill-dot">•</span>
+            <span>Happy 9 Months!</span>
+          </div>
+          <h1 id="home-heading" class="hero-title">
+            Merry Christmas,<br />
+            <span class="gradient-name js-gf-name">Lai kimmuygech</span>
+            <span class="title-sparkle">💖</span>
+          </h1>
+          <p class="hero-lead">
+            Thank you for making the past <strong>9 months</strong> the warmest, sweetest, and brightest chapter of my life.
+            I built this little sparkling corner just for you — tap the tree, unwrap the gifts, read every note, and don't miss your hologram flower garden!
+          </p>
+
+          <!-- Cute Sticker Spotlight -->
+          <div class="sticker-row">
+            <div class="sticker-frame float-slow" id="sticker-bunny-card" title="Tap me for a hug!">
+              <img src="assets/sticker-bunny.jpg" alt="Cute Christmas bunny sticker holding a gift" class="sticker-img" />
+              <span class="sticker-caption">Boop for a hug! 🤍</span>
+            </div>
+            <div class="sticker-frame float-slow-delay" id="sticker-couple-card" title="Tap me for sparkles!">
+              <img src="assets/sticker-couple.jpg" alt="Cute bear and kitty cuddling under fairy lights sticker" class="sticker-img" />
+              <span class="sticker-caption">Us being cozy 🥺</span>
+            </div>
+          </div>
+
+          <div class="hero-buttons">
+            <button class="btn-primary" data-goto="notes">Read My Notes 💌</button>
+            <button class="btn-holo" data-goto="flowers">Open Hologram Flowers 🌸</button>
+            <button class="btn-soft" id="magic-burst-btn">Tap for Magic ✨</button>
+          </div>
+
+          <div class="signature-mini">
+            From <span class="sig-name js-from-name">Your Name</span> — <em>love u always &amp; forever</em> ❤️
+          </div>
+        </div>
+
+        <!-- Interactive Decorated Christmas Tree -->
+        <div class="tree-stage">
+          <div class="tree-card glass-panel">
+            <div class="tree-controls">
+              <button class="mini-btn" id="toggle-lights-btn">💡 Lights: On</button>
+              <button class="mini-btn" id="shake-tree-btn">✨ Shake Tree</button>
+              <button class="mini-btn" id="snow-boost-btn">❄️ More Snow</button>
+            </div>
+
+            <div class="tree-wrap" id="christmas-tree-wrap">
+              <svg id="christmas-tree" viewBox="0 0 380 470" class="tree-svg lights-on" role="img" aria-label="Interactive cute decorated Christmas tree">
+                <defs>
+                  <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff9c4" stop-opacity="1" />
+                    <stop offset="45%" stop-color="#ffd54f" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#ff8fb1" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="pineTop" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#48c78e" />
+                    <stop offset="100%" stop-color="#1f6f54" />
+                  </linearGradient>
+                  <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#37b27d" />
+                    <stop offset="100%" stop-color="#175943" />
+                  </linearGradient>
+                  <linearGradient id="pineBot" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c9969" />
+                    <stop offset="100%" stop-color="#114232" />
+                  </linearGradient>
+                  <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5d3a2c" />
+                    <stop offset="50%" stop-color="#8b5a3c" />
+                    <stop offset="100%" stop-color="#4a2c20" />
+                  </linearGradient>
+                  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Ground snow mound -->
+                <ellipse cx="190" cy="432" rx="145" ry="26" fill="rgba(255,245,250,0.9)" />
+                <ellipse cx="190" cy="435" rx="160" ry="18" fill="rgba(200,220,255,0.28)" />
+
+                <!-- Trunk -->
+                <rect x="166" y="370" width="48" height="62" rx="8" fill="url(#trunkGrad)" />
+
+                <!-- Pine Layers -->
+                <path d="M190 198 C135 280, 62 342, 48 378 C115 398, 265 398, 332 378 C318 342, 245 280, 190 198 Z" fill="url(#pineBot)" />
+                <path d="M190 132 C142 204, 86 258, 72 290 C130 310, 250 310, 308 290 C294 258, 238 204, 190 132 Z" fill="url(#pineMid)" />
+                <path d="M190 66 C155 128, 118 175, 102 202 C145 220, 235 220, 278 202 C262 175, 225 128, 190 66 Z" fill="url(#pineTop)" />
+
+                <!-- Snowfrost trim on branches -->
+                <path d="M104 200 Q125 212 146 202 Q168 214 190 202 Q212 214 234 202 Q255 212 276 200" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="5" stroke-linecap="round" />
+                <path d="M74 288 Q106 303 136 290 Q164 304 190 291 Q218 304 246 290 Q276 303 306 288" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="6" stroke-linecap="round" />
+                <path d="M50 376 Q88 392 124 378 Q158 394 190 380 Q224 394 256 378 Q294 392 330 376" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="7" stroke-linecap="round" />
+
+                <!-- Cute Garland Ribbons -->
+                <path d="M128 166 Q190 202 252 166" fill="none" stroke="#ffd1dc" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round" />
+                <path d="M98 250 Q190 298 282 250" fill="none" stroke="#ffd98e" stroke-width="4.5" stroke-dasharray="7 5" stroke-linecap="round" />
+                <path d="M70 334 Q190 390 310 334" fill="none" stroke="#ff8fb1" stroke-width="5" stroke-dasharray="8 6" stroke-linecap="round" />
+
+                <!-- Cute Pink Bows -->
+                <g class="tree-bow" transform="translate(154, 152) scale(0.85)">
+                  <path d="M0 0 C-14 -12, -16 12, 0 2 C16 12, 14 -12, 0 0 Z" fill="#ff8fb1" />
+                  <circle cx="0" cy="1" r="3.5" fill="#fff0f5" />
+                </g>
+                <g class="tree-bow" transform="translate(226, 232) scale(0.95)">
+                  <path d="M0 0 C-14 -12, -16 12, 0 2 C16 12, 14 -12, 0 0 Z" fill="#ffb3c6" />
+                  <circle cx="0" cy="1" r="3.5" fill="#fff0f5" />
+                </g>
+                <g class="tree-bow" transform="translate(128, 326) scale(1.05)">
+                  <path d="M0 0 C-14 -12, -16 12, 0 2 C16 12, 14 -12, 0 0 Z" fill="#ffd98e" />
+                  <circle cx="0" cy="1" r="3.5" fill="#fff9e6" />
+                </g>
+
+                <!-- Candy Canes -->
+                <g class="ornament" data-wish="You make life as sweet as peppermint candy canes! 🍬" transform="translate(244, 198) rotate(22)">
+                  <path d="M0 24 L0 6 A7 7 0 0 1 14 6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+                  <path d="M0 24 L0 6 A7 7 0 0 1 14 6" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-dasharray="4 5" stroke-linecap="round" />
+                </g>
+                <g class="ornament" data-wish="Sending you a million sweet hugs today! 🤗" transform="translate(116, 272) rotate(-25)">
+                  <path d="M0 24 L0 6 A7 7 0 0 1 14 6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" />
+                  <path d="M0 24 L0 6 A7 7 0 0 1 14 6" fill="none" stroke="#ff5c8a" stroke-width="6" stroke-dasharray="4 5" stroke-linecap="round" />
+                </g>
+
+                <!-- Interactive Cute Baubles & Hearts -->
+                <circle class="ornament bauble" cx="190" cy="138" r="10" fill="#ff7aa2" data-wish="You are my favorite notification, my favorite smile, my favorite person! 💖" />
+                <circle class="ornament bauble" cx="144" cy="204" r="11" fill="#ffd166" data-wish="Good luck on your exam, baby! You are SO smart and capable! 📚✨" />
+                <circle class="ornament bauble" cx="236" cy="212" r="10" fill="#7afcff" data-wish="May every single dream in your heart come true! 🌟" />
+                <circle class="ornament bauble" cx="176" cy="242" r="12" fill="#c792ff" data-wish="Thank you for loving me through all 9 wonderful months! 🥹" />
+                <circle class="ornament bauble" cx="268" cy="288" r="11" fill="#ff8fb1" data-wish="I love your laugh more than anything in the whole world! 💗" />
+                <circle class="ornament bauble" cx="104" cy="342" r="12" fill="#ffd98e" data-wish="You deserve the softest, happiest, most magical Christmas! 🎄" />
+                <circle class="ornament bauble" cx="196" cy="336" r="13" fill="#ff5c8a" data-wish="Here's to 9 months down and forever to go, Lai kimmuygech! 💞" />
+                <circle class="ornament bauble" cx="282" cy="358" r="12" fill="#9bf6ff" data-wish="Never forget how deeply you are loved & appreciated! 🫶" />
+                <circle class="ornament bauble" cx="142" cy="368" r="10" fill="#d0a2ff" data-wish="Take a deep breath — you're doing amazing, my love! 🌸" />
+
+                <!-- Mini glowing hearts on tree -->
+                <text x="206" y="180" font-size="16" class="ornament" data-wish="Boop! Extra kiss from me to you! 😘">💗</text>
+                <text x="128" y="252" font-size="15" class="ornament" data-wish="You're the cutest gift I could ever ask for! 🎀">✨</text>
+                <text x="228" y="314" font-size="17" class="ornament" data-wish="Always proud of you, no matter what! 🌷">💖</text>
+
+                <!-- Twinkling Fairy Lights -->
+                <g class="fairy-lights" filter="url(#softGlow)">
+                  <circle class="light l1" cx="164" cy="118" r="4" fill="#fff59d" />
+                  <circle class="light l2" cx="212" cy="128" r="4" fill="#ff8fb1" />
+                  <circle class="light l3" cx="136" cy="180" r="4.5" fill="#7afcff" />
+                  <circle class="light l4" cx="190" cy="176" r="4.5" fill="#ffd98e" />
+                  <circle class="light l5" cx="250" cy="182" r="4.5" fill="#ffb3c6" />
+                  <circle class="light l1" cx="106" cy="240" r="4.5" fill="#ffd98e" />
+                  <circle class="light l2" cx="160" cy="272" r="4.5" fill="#fff59d" />
+                  <circle class="light l3" cx="214" cy="264" r="4.5" fill="#c792ff" />
+                  <circle class="light l4" cx="272" cy="248" r="4.5" fill="#7afcff" />
+                  <circle class="light l5" cx="84" cy="322" r="5" fill="#ff8fb1" />
+                  <circle class="light l1" cx="146" cy="322" r="5" fill="#7afcff" />
+                  <circle class="light l2" cx="216" cy="322" r="5" fill="#fff59d" />
+                  <circle class="light l3" cx="294" cy="320" r="5" fill="#ffd98e" />
+                  <circle class="light l4" cx="168" cy="374" r="4.5" fill="#ffb3c6" />
+                  <circle class="light l5" cx="246" cy="368" r="4.5" fill="#c792ff" />
+                </g>
+
+                <!-- Glowing Star Topper -->
+                <g id="tree-star" class="tree-star" data-wish="You are the brightest star in my entire sky, Lai kimmuygech! ⭐❤️" transform="translate(190, 56)">
+                  <circle r="38" fill="url(#starGlow)" class="star-halo" />
+                  <polygon points="0,-24 6,-7 24,-7 10,4 15,21 0,11 -15,21 -10,4 -24,-7 -6,-7" fill="#ffe066" stroke="#fff9c4" stroke-width="2" stroke-linejoin="round" />
+                </g>
+
+                <!-- Cute Gift Boxes Under Tree -->
+                <g class="tree-gift" data-gift="0" transform="translate(88, 392)">
+                  <rect width="48" height="36" rx="5" fill="#ff7aa2" />
+                  <rect x="20" width="8" height="36" fill="#fff0f5" />
+                  <rect y="14" width="48" height="7" fill="#fff0f5" />
+                  <path d="M24 0 C12 -12, 8 4, 24 2 C40 4, 36 -12, 24 0 Z" fill="#ffd98e" />
+                </g>
+                <g class="tree-gift" data-gift="1" transform="translate(244, 390)">
+                  <rect width="52" height="38" rx="5" fill="#9f86ff" />
+                  <rect x="22" width="8" height="38" fill="#ffd98e" />
+                  <rect y="15" width="52" height="7" fill="#ffd98e" />
+                  <path d="M26 0 C14 -12, 10 4, 26 2 C42 4, 38 -12, 26 0 Z" fill="#ffd1dc" />
+                </g>
+                <g class="tree-gift" data-gift="2" transform="translate(150, 404)">
+                  <rect width="40" height="30" rx="5" fill="#5ce1e6" />
+                  <rect x="17" width="6" height="30" fill="#ffffff" />
+                  <rect y="12" width="40" height="6" fill="#ffffff" />
+                  <path d="M20 0 C10 -10, 6 3, 20 1 C34 3, 30 -10, 20 0 Z" fill="#ff8fb1" />
+                </g>
+              </svg>
+
+              <div id="tree-toast" class="tree-toast" aria-live="polite">
+                Tap any ornament, star, or gift under the tree! 🎁✨
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Months Celebration Strip -->
+      <div class="milestone-strip glass-panel">
+        <div class="milestone-item">
+          <span class="ms-num">9</span>
+          <span class="ms-label">Sweet Months Together</span>
+        </div>
+        <div class="milestone-divider"></div>
+        <div class="milestone-item">
+          <span class="ms-num">∞</span>
+          <span class="ms-label">Hugs &amp; Smiles Saved For You</span>
+        </div>
+        <div class="milestone-divider"></div>
+        <div class="milestone-item">
+          <span class="ms-num">100%</span>
+          <span class="ms-label">Believing You'll Pass Your Exam</span>
+        </div>
+        <div class="milestone-divider"></div>
+        <div class="milestone-item">
+          <span class="ms-num">1st</span>
+          <span class="ms-label">Magical Christmas With You</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: LOVE NOTES & LETTERS ==================== -->
+    <section id="page-notes" class="page" aria-labelledby="notes-heading">
+      <div class="section-head">
+        <div class="cute-pill">💌 Just For Your Heart</div>
+        <h2 id="notes-heading" class="section-title">Sweet Notes for <span class="gradient-name js-gf-name">Lai kimmuygech</span></h2>
+        <p class="section-subtitle">Lots of little reminders of how loved, special, and amazing you are — take your time reading every single one 🥺</p>
+      </div>
+
+      <!-- Featured Letter: 9 Months + Exam + Wishes -->
+      <article class="love-letter glass-panel">
+        <div class="letter-deco-sticker">
+          <img src="assets/sticker-couple.jpg" alt="Cute cozy couple sticker" />
+        </div>
+        <div class="letter-content">
+          <div class="letter-date">December 25 • Our 9-Month Christmas Letter</div>
+          <h3 class="letter-salutation">My dearest <span class="js-gf-name">Lai kimmuygech</span>,</h3>
+          <p>
+            Merry Christmas, my love! I still smile every time I realize how lucky I am to have spent the past
+            <strong>9 months</strong> by your side. Thank you for being my safe place, my favorite laugh, my sweetest thought
+            in the morning, and the warmest comfort at night.
+          </p>
+          <p>
+            I want to wish you the absolute best for your <strong>upcoming exam</strong>! You have worked so hard,
+            and I believe in you with my whole heart. Don't stress too much — breathe deeply, trust what you know,
+            and remember that I'm cheering for you the loudest every single second. <strong>You are going to pass with flying colors!</strong>
+          </p>
+          <p>
+            And this Christmas, my biggest wish for you is that you <strong>get everything your heart sees and dreams of</strong> —
+            every happiness, every blessing, every peaceful day, every success, and all the gentle love you deserve.
+            Thank you for choosing me, staying patient with me, and loving me for 9 wonderful months.
+          </p>
+          <div class="letter-signoff">
+            Always yours, with all my heart,<br />
+            <span class="script-sig"><span class="js-from-name">Your Name</span> — love u ❤️</span>
+          </div>
+          <div class="letter-actions">
+            <button id="exam-luck-btn" class="btn-primary">Send Exam Good Luck Charm 🍀✨</button>
+            <span id="luck-counter" class="luck-counter">Luck sent: 0x</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Filter Tabs for Note Cards -->
+      <div class="filter-bar" role="tablist" aria-label="Filter sweet notes">
+        <button class="filter-chip active" data-filter="all">All Notes 💖</button>
+        <button class="filter-chip" data-filter="sweet">Sweet &amp; Cute 🍓</button>
+        <button class="filter-chip" data-filter="caring">Caring 🫶</button>
+        <button class="filter-chip" data-filter="exam">Exam Luck 📚</button>
+        <button class="filter-chip" data-filter="months">9 Months 🥂</button>
+      </div>
+
+      <!-- Lots of Sweet Note Blocks (populated by JS) -->
+      <div id="notes-grid" class="notes-grid"></div>
+
+      <!-- Open When Flip Cards -->
+      <div class="sub-section-head">
+        <h3>✨ Tap to Flip: "Open When..." Cards</h3>
+        <p>Keep these little promises in your pocket whenever you need me.</p>
+      </div>
+      <div id="open-when-grid" class="flip-grid"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: SURPRISES & WISH LANTERN ==================== -->
+    <section id="page-surprise" class="page" aria-labelledby="surprise-heading">
+      <div class="section-head">
+        <div class="cute-pill">🎁 Extra Magic &amp; Surprises</div>
+        <h2 id="surprise-heading" class="section-title">Unwrap Your <span class="gradient-name">Christmas Surprises</span></h2>
+        <p class="section-subtitle">Tap each gift box below to unlock a real-life Love Coupon just for you, or release a wish lantern into the night sky!</p>
+      </div>
+
+      <!-- 6 Unwrappable Gift Coupons -->
+      <div id="coupon-grid" class="coupon-grid"></div>
+
+      <!-- Cute Jar of Random Love Messages -->
+      <div class="surprise-split">
+        <div class="jar-card glass-panel">
+          <div class="jar-sticker">
+            <img src="assets/sticker-bunny.jpg" alt="Cute bunny sticker" />
+          </div>
+          <h3>Jar of Little Reasons I Love You</h3>
+          <p>Whenever you feel sad, tired, or just want a smile, pull a glowing note from the jar.</p>
+          <div id="jar-note-display" class="jar-note-display">
+            Tap the button below to pull a sweet note! 🫙✨
+          </div>
+          <button id="pull-jar-btn" class="btn-primary">Pull a Love Note 💗</button>
+        </div>
+
+        <!-- Wish Lantern Release -->
+        <div class="lantern-card glass-panel">
+          <h3>Release a Christmas Wish Lantern 🏮</h3>
+          <p>Type any wish you want to come true (passing your exam, dreams, happiness...) and watch it float up into our sky!</p>
+          <div class="lantern-form">
+            <input type="text" id="wish-input" maxlength="90" placeholder="I wish for..." aria-label="Type your Christmas wish" />
+            <button id="release-wish-btn" class="btn-holo">Release Lantern ✨</button>
+          </div>
+          <div id="wish-sky" class="wish-sky" aria-live="polite">
+            <div class="wish-sky-hint">Your wishes will glow and float right here 🌌</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-cta">
+        <button class="btn-holo btn-lg" data-goto="flowers">
+          See Your Huge Hologram Flower Garden 🌸✨
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: HOLOGRAM FLOWER GARDEN ==================== -->
+    <section id="page-flowers" class="page page-flowers" aria-label="Animated Hologram Flower Garden">
+      <div class="holo-stage" id="holo-stage">
+        <canvas id="hologram-canvas"></canvas>
+        <div class="holo-scanlines" aria-hidden="true"></div>
+        <div class="holo-vignette" aria-hidden="true"></div>
+
+        <div class="holo-overlay-top">
+          <div class="holo-badge">◈ HOLOGRAPHIC BOUQUET • INFINITE BLOOM ◈</div>
+          <h2 class="holo-title">Flowers That Never Fade<br />For <span class="js-gf-name">Lai kimmuygech</span></h2>
+          <p class="holo-sub">Tap anywhere in the garden to bloom a new hologram flower ✨</p>
+        </div>
+
+        <div class="holo-controls glass-panel">
+          <button class="holo-chip active" data-palette="aurora">Aurora Prism</button>
+          <button class="holo-chip" data-palette="rose">Rose Quartz</button>
+          <button class="holo-chip" data-palette="cyber">Starlight Cyan</button>
+          <button class="holo-chip" data-palette="gold">Golden Fairy</button>
+          <button class="holo-action" id="bloom-wave-btn">✨ Bloom Wave</button>
+          <button class="holo-action" id="reset-flowers-btn">↺ Reset Garden</button>
+        </div>
+
+        <div class="holo-footer-msg">
+          “Even if real flowers fade, these hologram blossoms shine forever — just like my love for you,
+          <strong><span class="js-gf-name">Lai kimmuygech</span></strong>. Happy 9 Months &amp; Merry Christmas! From <span class="js-from-name">Your Name</span>, love u 💖”
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Made with ❤️ for <strong><span class="js-gf-name">Lai kimmuygech</span></strong> • From <strong><span class="js-from-name">Your Name</span></strong> • Merry Christmas &amp; Happy 9 Months!
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="flowers.js"></script>
+</body>
+</html>
